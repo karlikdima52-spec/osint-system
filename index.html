@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111214"><meta name="description" content="OSINT SYSTEM — инструмент проверки публичных идентификаторов.">
+<title>OSINT SYSTEM — Public Intelligence</title>
+<style>
+:root{color-scheme:dark;--bg:#101113;--panel:#17191c;--panel2:#1d2024;--line:#2c3035;--text:#eef0f2;--muted:#9299a2;--soft:#c4c9cf;--accent:#d4d8dd;--ok:#a8d7b6;--err:#e4a4a4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#30343a 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input{font:inherit}.shell{max-width:1180px;margin:auto;padding:0 24px}.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}.logo{height:39px;width:39px;border:1px solid #5b6169;border-radius:12px;background:linear-gradient(145deg,#30343a,#15171a);display:grid;place-items:center;font-weight:800;letter-spacing:-.08em}.brand-name{font-size:13px;font-weight:800;letter-spacing:.16em}.brand-sub{font-size:9px;color:var(--muted);letter-spacing:.2em;margin-top:2px}.top-right{display:flex;align-items:center;gap:16px}.online{font-size:10px;color:#c0c6cd;letter-spacing:.12em;border:1px solid var(--line);padding:7px 10px;border-radius:99px}.online:before{content:"";display:inline-block;width:6px;height:6px;background:#aeb5bd;border-radius:50%;margin:0 7px 1px 0}.version{font-size:11px;color:var(--muted)}
+.hero{padding:60px 0 34px;display:flex;justify-content:space-between;align-items:end;gap:24px}.eyebrow{font-size:10px;color:#a6adb5;letter-spacing:.23em}.hero h1{font-size:clamp(38px,6vw,65px);letter-spacing:-.065em;line-height:.98;margin:14px 0 17px;font-weight:650}.hero p{color:var(--muted);max-width:590px;margin:0;font-size:14px}.hero-mark{width:150px;height:150px;border:1px solid #34383e;border-radius:50%;display:grid;place-items:center;position:relative;flex:none;opacity:.7}.hero-mark:before,.hero-mark:after{content:"";position:absolute;border:1px solid #34383e;border-radius:50%;inset:17px}.hero-mark:after{inset:37px}.hero-mark span{font-size:28px;color:#b9c0c7;z-index:1}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);gap:18px;padding-bottom:60px}.card{background:linear-gradient(145deg,#1b1e22,#15171a);border:1px solid var(--line);border-radius:17px;padding:23px;box-shadow:0 22px 65px #0002}.card-head{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:20px}.card h2{font-size:16px;margin:0;font-weight:650}.card-desc{font-size:12px;color:var(--muted);margin:5px 0 0}.tiny-label{font-size:9px;letter-spacing:.16em;color:#858d96;border:1px solid var(--line);border-radius:6px;padding:5px 7px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:22px}.tab{background:#121417;border:1px solid #2d3137;border-radius:10px;color:#aeb5bd;padding:12px 8px;cursor:pointer;font-size:12px;transition:.18s}.tab:hover{border-color:#656c75;color:#fff}.tab.active{background:#30343a;border-color:#747b84;color:#fff;box-shadow:inset 0 1px #ffffff12}.tab .ico{display:block;font-size:16px;margin-bottom:4px;color:#d0d5da}
+.field-label{font-size:10px;color:#b8bec5;letter-spacing:.12em;display:block;margin-bottom:9px}.input-row{display:flex;gap:9px}.input-row input{min-width:0;flex:1;background:#101215;border:1px solid #373c43;color:var(--text);border-radius:10px;padding:14px 15px;outline:none;transition:.2s}.input-row input:focus{border-color:#858d97;box-shadow:0 0 0 3px #aab1ba12}.input-row input::placeholder{color:#626a74}.primary{border:0;border-radius:10px;padding:0 19px;background:#d5d9de;color:#141619;font-weight:750;cursor:pointer;transition:.2s}.primary:hover{background:#fff;transform:translateY(-1px)}.primary:disabled{opacity:.55;cursor:wait;transform:none}.hint{font-size:11px;color:#7f8791;margin-top:9px}.result{display:none;margin-top:19px;border:1px solid #383d44;background:#111316;border-radius:12px;padding:16px}.result.show{display:block;animation:appear .2s ease}.result h3{font-size:14px;margin:0 0 10px}.result.ok h3{color:var(--ok)}.result.error h3{color:var(--err)}.result p{font-size:12px;color:#c1c7ce;margin:7px 0;overflow-wrap:anywhere}.result a{color:#e1e5e9;text-decoration:underline;text-decoration-color:#6f7780;text-underline-offset:3px}.result a:hover{color:white}.result .meta{font-size:9px;color:#7f8791;letter-spacing:.13em;margin-bottom:8px}
+.side-card{padding:19px;border:1px solid var(--line);background:#141619;border-radius:12px;margin-top:10px}.side-card:first-of-type{margin-top:0}.side-top{display:flex;align-items:center;gap:10px}.side-icon{width:30px;height:30px;border-radius:9px;background:#262a2f;border:1px solid #3b4148;display:grid;place-items:center;color:#d1d6dc;font-size:13px}.side-card strong{font-size:12px}.side-card p{font-size:11px;color:var(--muted);margin:7px 0 0 40px}.section-kicker{font-size:9px;letter-spacing:.17em;color:#8d959e;margin:22px 0 10px}.principle{display:flex;gap:9px;color:#b5bcc4;font-size:11px;margin:11px 0}.check{color:#cbd1d7}.notice{grid-column:1/-1;border:1px solid #3a3f46;background:#181b1f;border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:start;color:#aeb5bd;font-size:11px}.notice b{color:#d8dde2}.notice-icon{font-size:15px}.footer{border-top:1px solid var(--line);padding:18px 0 26px;display:flex;justify-content:space-between;gap:12px;color:#737b84;font-size:10px;letter-spacing:.08em}
+@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:780px){.hero{padding:43px 0 26px}.hero-mark{width:100px;height:100px}.hero-mark:before{inset:12px}.hero-mark:after{inset:27px}.hero-mark span{font-size:21px}.grid{grid-template-columns:1fr}.card{padding:18px}.notice{grid-column:auto}}
+@media(max-width:520px){.shell{padding:0 15px}.topbar{height:66px}.version,.online{display:none}.hero-mark{display:none}.hero h1{font-size:43px}.tabs{grid-template-columns:repeat(2,1fr)}.tab{padding:10px}.input-row{flex-direction:column}.primary{padding:13px}.footer{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+  <a class="brand" href="#" aria-label="OSINT SYSTEM — главная"><div class="logo">O/</div><div><div class="brand-name">OSINT SYSTEM</div><div class="brand-sub">PUBLIC INTELLIGENCE TOOLKIT</div></div></a>
+  <div class="top-right"><span class="version">LITE EDITION · RU</span><span class="online">LOCAL SERVICE</span></div>
+</header>
+<section class="hero">
+  <div><div class="eyebrow">АНАЛИТИЧЕСКАЯ СРЕДА / 01</div><h1>Публичные данные.<br>Чёткая проверка.</h1><p>Инструменты для проверки открытых идентификаторов и поиска публичных упоминаний. Без обхода приватности, скрытых баз и доступа к закрытой информации.</p></div>
+  <div class="hero-mark" aria-hidden="true"><span>O</span></div>
+</section>
+<main class="grid">
+<section class="card">
+  <div class="card-head"><div><h2>Новый запрос</h2><p class="card-desc">Выбери инструмент и введи данные для проверки.</p></div><span class="tiny-label">MODULE 01—04</span></div>
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-mode="telegram"><span class="ico">↗</span>Telegram</button>
+    <button class="tab" data-mode="vk"><span class="ico">◈</span>VK</button>
+    <button class="tab" data-mode="phone"><span class="ico">⌕</span>Телефон</button>
+    <button class="tab" data-mode="web-search"><span class="ico">◎</span>Web Search</button>
+  </div>
+  <form id="lookup-form">
+    <label class="field-label" id="field-label" for="query">TELEGRAM USERNAME ИЛИ ССЫЛКА</label>
+    <div class="input-row"><input id="query" placeholder="@username или t.me/username" autocomplete="off" maxlength="160" required><button class="primary" id="submit" type="submit">Проверить <span aria-hidden="true">↗</span></button></div>
+    <div class="hint" id="hint">Проверяется формат username и формируется ссылка на публичный профиль.</div>
+  </form>
+  <div class="result" id="result" aria-live="polite"></div>
+</section>
+<aside class="card">
+  <div class="card-head"><div><h2>Инструменты</h2><p class="card-desc">Доступные модули Lite-версии.</p></div><span class="tiny-label">4 MODULES</span></div>
+  <div class="side-card"><div class="side-top"><span class="side-icon">↗</span><strong>Telegram profile</strong></div><p>Проверка синтаксиса username и переход к открытой странице.</p></div>
+  <div class="side-card"><div class="side-top"><span class="side-icon">◈</span><strong>VK public link</strong></div><p>Распознавание ссылки на публичный профиль VK.</p></div>
+  <div class="side-card"><div class="side-top"><span class="side-icon">⌕</span><strong>Phone format</strong></div><p>Международный формат, телефонный код и регион нумерации.</p></div>
+  <div class="side-card"><div class="side-top"><span class="side-icon">◎</span><strong>Public web search</strong></div><p>Подготовка запроса для самостоятельного поиска в открытых поисковиках.</p></div>
+  <div class="section-kicker">ПРИНЦИПЫ РАБОТЫ</div>
+  <div class="principle"><span class="check">✓</span> Только открытые и справочные данные</div>
+  <div class="principle"><span class="check">✓</span> Никакого обхода настроек приватности</div>
+  <div class="principle"><span class="check">✓</span> Без скрытого сбора персональных данных</div>
+</aside>
+<div class="notice"><span class="notice-icon">ⓘ</span><div><b>Ограничения сервиса.</b> OSINT SYSTEM не определяет личность владельца аккаунта или номера, не раскрывает скрытые телефоны, адреса и местоположение. Совпадения в открытом поиске могут относиться к разным людям. Используй инструмент законно и уважай приватность.</div></div>
+</main>
+<footer class="footer"><span>OSINT SYSTEM / LITE</span><span>VERSION 1.1.0 · RU · PUBLIC SOURCES ONLY</span></footer>
+</div>
+<script>
+const modes={
+ telegram:{endpoint:"telegram",label:"TELEGRAM USERNAME ИЛИ ССЫЛКА",placeholder:"@username или t.me/username",hint:"Проверяется формат username и формируется ссылка на публичный профиль.",button:"Проверить"},
+ vk:{endpoint:"vk",label:"ПУБЛИЧНАЯ ССЫЛКА VK",placeholder:"https://vk.com/username",hint:"Вставь ссылку на публичную страницу VK.",button:"Проверить"},
+ phone:{endpoint:"phone",label:"НОМЕР В МЕЖДУНАРОДНОМ ФОРМАТЕ",placeholder:"+31612345678",hint:"Проверяется формат номера, код страны и регион нумерации. Владелец не определяется.",button:"Проверить"},
+ "web-search":{endpoint:"web-search",label:"ПОИСКОВЫЙ ЗАПРОС",placeholder:"Публичное название, ник или ключевая фраза",hint:"Запрос будет передан в поисковик по твоему выбору; результаты открываются на его стороне.",button:"Найти"}
+};
+let mode="telegram";
+const $=id=>document.getElementById(id);
+document.querySelectorAll(".tab").forEach(button=>button.addEventListener("click",()=>{
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+ button.classList.add("active");mode=button.dataset.mode;
+ $("field-label").textContent=modes[mode].label;$("query").placeholder=modes[mode].placeholder;
+ $("hint").textContent=modes[mode].hint;$("result").className="result";$("result").replaceChildren();
+}));
+$("lookup-form").addEventListener("submit",async event=>{
+ event.preventDefault();const value=$("query").value.trim();if(!value)return;
+ const button=$("submit"),result=$("result");button.disabled=true;button.textContent="Обработка…";
+ try{
+  const response=await fetch("/api/"+modes[mode].endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({value})});
+  const data=await response.json();result.replaceChildren();result.className="result show "+(data.ok?"ok":"error");
+  const meta=document.createElement("div");meta.className="meta";meta.textContent="РЕЗУЛЬТАТ ПРОВЕРКИ";result.append(meta);
+  const title=document.createElement("h3");title.textContent=(data.ok?"✓ ":"! ")+data.title;result.append(title);
+  (data.details||[]).forEach(line=>{const p=document.createElement("p");p.textContent=line;result.append(p)});
+  (data.links||[]).forEach(link=>{const p=document.createElement("p"),a=document.createElement("a");a.href=link.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=link.label+" ↗";p.append(a);result.append(p)});
+ }catch(error){result.className="result show error";result.textContent="Не удалось связаться с сервером. Проверь, что сайт запущен."}
+ finally{button.disabled=false;button.textContent="Проверить ↗"}
+});
+</script>
+</body></html>
